@@ -1,0 +1,34 @@
+
+# >>> opencode standalone repo >>>
+# Artefactos y temporales
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.env
+*.keystore
+*.jks
+
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.apk
+*.aab
+# <<< opencode standalone repo <<<

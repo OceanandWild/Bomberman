@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!--
+      GameOverPanel — Fin de partida (UI Toolkit).
+      Dos variantes controladas desde C# con clases sobre el root:
+        - Por defecto: "FIN DEL JUEGO" (acento rojo).
+        - .level-clear: "NIVEL COMPLETADO" (acento morado, Modo Endless).
+      - Brillo de acento animado en el borde (C#).
+      - Brillo central + particulas tipo ascua.
+      - Fila de stats (Enemigos / Bombas / Tiempo / Nivel o Vidas).
+      - Franja de record Endless (solo Endless; C# la oculta en clasico).
+    -->
+    <ui:VisualElement name="goOverlay" class="go-overlay">
+
+        <!-- Particulas decorativas de fondo -->
+        <ui:VisualElement name="ember1" class="ember e1" />
+        <ui:VisualElement name="ember2" class="ember e2" />
+        <ui:VisualElement name="ember3" class="ember e3" />
+        <ui:VisualElement name="ember4" class="ember e4" />
+        <ui:VisualElement name="ember5" class="ember e5" />
+        <ui:VisualElement name="ember6" class="ember e6" />
+
+        <!-- Tarjeta central -->
+        <ui:VisualElement name="goCard" class="go-card">
+
+            <!-- Borde de acento animado -->
+            <ui:VisualElement name="goAccent" class="go-accent" />
+
+            <!-- Brillo interior de fondo -->
+            <ui:VisualElement name="goGlow" class="go-glow" />
+
+            <!-- Header: icono + adornos -->
+            <ui:VisualElement name="goIconRow" class="go-icon-row">
+                <ui:Label name="goDecoLeft" class="go-deco" text="&#10022;" />
+                <ui:VisualElement name="goIconCircle" class="go-icon-circle">
+                    <ui:Label name="goIcon" class="go-icon-glyph" text="&#128163;" />
+                </ui:VisualElement>
+                <ui:Label name="goDecoRight" class="go-deco" text="&#10022;" />
+            </ui:VisualElement>
+
+            <!-- Titulo -->
+            <ui:Label name="goTitle" class="go-title" text="FIN DEL JUEGO" />
+            <ui:Label name="goSubtitle" class="go-subtitle" text="Has perdido todas tus vidas" />
+
+            <!-- Divisor decorativo -->
+            <ui:VisualElement name="goDivider" class="go-divider">
+                <ui:VisualElement name="goDivLine1" class="go-div-line" />
+                <ui:Label name="goDivStar" class="go-div-star" text="&#9760;" />
+                <ui:VisualElement name="goDivLine2" class="go-div-line" />
+            </ui:VisualElement>
+
+            <!-- Fila de stats -->
+            <ui:VisualElement name="goStats" class="go-stats">
+                <ui:VisualElement name="goStatEnemies" class="go-stat">
+                    <ui:VisualElement name="goStatEnemiesBadge" class="go-stat-badge badge--red">
+                        <ui:Label name="goStatEnemiesIcon" class="go-stat-icon" text="&#9760;" />
+                    </ui:VisualElement>
+                    <ui:Label name="goStatEnemiesLabel" class="go-stat-label" text="Enemigos" />
+                    <ui:Label name="goStatEnemiesValue" class="go-stat-value" text="0" />
+                </ui:VisualElement>
+                <ui:VisualElement name="goStatBombs" class="go-stat">
+                    <ui:VisualElement name="goStatBombsBadge" class="go-stat-badge badge--orange">
+                        <ui:Label name="goStatBombsIcon" class="go-stat-icon" text="&#128163;" />
+                    </ui:VisualElement>
+                    <ui:Label name="goStatBombsLabel" class="go-stat-label" text="Bombas" />
+                    <ui:Label name="goStatBombsValue" class="go-stat-value" text="0" />
+                </ui:VisualElement>
+                <ui:VisualElement name="goStatTime" class="go-stat">
+                    <ui:VisualElement name="goStatTimeBadge" class="go-stat-badge badge--blue">
+                        <ui:Label name="goStatTimeIcon" class="go-stat-icon" text="&#9201;" />
+                    </ui:VisualElement>
+                    <ui:Label name="goStatTimeLabel" class="go-stat-label" text="Tiempo" />
+                    <ui:Label name="goStatTimeValue" class="go-stat-value" text="0s" />
+                </ui:VisualElement>
+                <ui:VisualElement name="goStatLevel" class="go-stat">
+                    <ui:VisualElement name="goStatLevelBadge" class="go-stat-badge badge--green">
+                        <ui:Label name="goStatLevelIcon" class="go-stat-icon" text="&#10084;" />
+                    </ui:VisualElement>
+                    <ui:Label name="goStatLevelLabel" class="go-stat-label" text="Vidas" />
+                    <ui:Label name="goStatLevelValue" class="go-stat-value" text="0" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Franja de record Endless (C# la oculta en modo clasico) -->
+            <ui:VisualElement name="goRecord" class="go-record">
+                <ui:Label name="goRecordTrophy" class="go-record-trophy" text="&#127942;" />
+                <ui:VisualElement name="goRecordTextCol" class="go-record-text-col">
+                    <ui:Label name="goRecordKicker" class="go-record-kicker" text="NUEVO RÉCORD" />
+                    <ui:Label name="goRecordText" class="go-record-text" text="Récord alcanzado: Nivel 1" />
+                </ui:VisualElement>
+                <ui:Label name="goRecordInf" class="go-record-inf" text="&#8734;" />
+            </ui:VisualElement>
+
+            <!-- Botones de accion -->
+            <ui:VisualElement name="goBtnRow" class="go-btn-row">
+                <ui:Button name="btnPrimary" class="go-btn go-btn--primary">
+                    <ui:Label name="btnPrimaryIcon" class="go-btn-icon" text="&#8635;" />
+                    <ui:Label name="btnPrimaryLabel" class="go-btn-label" text="Reiniciar" />
+                </ui:Button>
+                <ui:Button name="btnMenu" class="go-btn go-btn--secondary">
+                    <ui:Label name="btnMenuIcon" class="go-btn-icon go-btn-icon--sec" text="&#8962;" />
+                    <ui:Label name="btnMenuLabel" class="go-btn-label go-btn-label--sec" text="Menú principal" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <!-- Footer -->
+            <ui:Label name="goFooter" class="go-footer" text="La explosión siempre gana… hasta que aprendes a esquivarla" />
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

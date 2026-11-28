@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!--
+      LivesHud — HUD de vidas (UI Toolkit).
+      Se crea al inicio y permanece visible durante toda la partida.
+      - Chip superior: corazon + "Te quedan X vidas" (cambia a peligro con 1 vida).
+      - Banner de vida perdida (entra y sale animado, con brillo barrido).
+      - Flash rojo de dano a pantalla completa + vineta roja sutil permanente.
+      - "-1" flotante anclado al centro (el translate lo anima C#).
+      - Pilula inferior con los corazones (se apagan al perder).
+      Todo el root es picking-mode Ignore: nunca bloquea el input del juego.
+    -->
+    <ui:VisualElement name="livesHud" class="lives-hud" picking-mode="Ignore">
+
+        <!-- Flash rojo a pantalla completa (opacity animada desde C#) -->
+        <ui:VisualElement name="damageFlash" class="damage-flash" picking-mode="Ignore" />
+
+        <!-- Vineta roja sutil permanente (marco grueso con esquinas redondeadas) -->
+        <ui:VisualElement name="damageVignette" class="damage-vignette" picking-mode="Ignore" />
+
+        <!-- Chip superior: estado de vidas -->
+        <ui:VisualElement name="topZone" class="top-zone" picking-mode="Ignore">
+            <ui:VisualElement name="livesChip" class="lives-chip" picking-mode="Ignore">
+                <ui:Label name="livesChipHeart" class="lives-chip-heart" text="&#10084;" picking-mode="Ignore" />
+                <ui:Label name="livesText" class="lives-text" text="Te quedan 3 vidas" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Banner de vida perdida (independiente del flujo, aparece centrado debajo del chip) -->
+        <ui:VisualElement name="lostBanner" class="lost-banner" picking-mode="Ignore">
+            <ui:Label name="lostBannerIcon" class="lost-banner-icon" text="&#9888;" picking-mode="Ignore" />
+            <ui:Label name="lostBannerText" class="lost-banner-text" text="¡PERDISTE UNA VIDA!" picking-mode="Ignore" />
+            <ui:VisualElement name="lostBannerShine" class="lost-banner-shine" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- "-1" flotante: el contenedor centra, el label anima su translate -->
+        <ui:VisualElement name="minusOneAnchor" class="minus-one-anchor" picking-mode="Ignore">
+            <ui:Label name="minusOne" class="minus-one" text="-1" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- Bloque inferior: pilula con corazones -->
+        <ui:VisualElement name="livesBottom" class="lives-bottom" picking-mode="Ignore">
+            <ui:VisualElement name="livesPill" class="lives-pill" picking-mode="Ignore">
+                <ui:Label name="heartsLabel" class="hearts-label" text="VIDAS" picking-mode="Ignore" />
+                <ui:VisualElement name="heartsRow" class="hearts-row" picking-mode="Ignore">
+                    <ui:Label name="heart0" class="heart heart--full" text="&#10084;" picking-mode="Ignore" />
+                    <ui:Label name="heart1" class="heart heart--full" text="&#10084;" picking-mode="Ignore" />
+                    <ui:Label name="heart2" class="heart heart--full" text="&#10084;" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

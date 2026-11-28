@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="dimOverlay" class="dim-overlay">
+        <!-- Contenedor horizontal: selector de dificultad + panel de controles -->
+        <ui:VisualElement name="outerRow" class="outer-row">
+
+            <!-- Panel de controles (izquierda) -->
+            <ui:VisualElement name="controlsPanel" class="controls-panel">
+                <ui:Label name="controlsTitle" class="controls-title" text="CONTROLES" />
+                <ui:VisualElement name="controlsDivider" class="controls-divider" />
+
+                <ui:VisualElement name="controlRow1" class="control-row">
+                    <ui:VisualElement name="keyGroup1" class="key-group">
+                        <ui:Label name="keyW" class="key-badge" text="W" />
+                        <ui:VisualElement name="keyWASD" class="key-row">
+                            <ui:Label name="keyA" class="key-badge" text="A" />
+                            <ui:Label name="keyS" class="key-badge" text="S" />
+                            <ui:Label name="keyD" class="key-badge" text="D" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="ctrlInfo1" class="ctrl-info">
+                        <ui:Label name="ctrlLabel1" class="ctrl-label" text="Moverse" />
+                        <ui:Label name="ctrlDesc1" class="ctrl-desc" text="o Flechas del teclado" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="controlRow2" class="control-row">
+                    <ui:Label name="keyZ" class="key-badge key-badge--large" text="Z" />
+                    <ui:VisualElement name="ctrlInfo2" class="ctrl-info">
+                        <ui:Label name="ctrlLabel2" class="ctrl-label" text="Poner Bomba" />
+                        <ui:Label name="ctrlDesc2" class="ctrl-desc" text="Explota en ~1.6 s" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="controlsDivider2" class="controls-divider" />
+
+                <ui:Label name="ctrlTip1" class="ctrl-tip" text="&#128293; Las bombas destruyen obstáculos" />
+                <ui:Label name="ctrlTip2" class="ctrl-tip" text="&#128682; La puerta se abre al derrotar enemigos" />
+                <ui:Label name="ctrlTip3" class="ctrl-tip" text="&#10024; Entra a la puerta para avanzar" />
+
+                <ui:VisualElement name="controlsDivider3" class="controls-divider" />
+
+                <ui:Label name="ctrlObjective" class="ctrl-objective" text="OBJETIVO" />
+                <ui:Label name="ctrlObjectiveDesc" class="ctrl-desc ctrl-desc--center"
+                    text="Elimina a todos los enemigos con bombas, luego entra por la puerta para pasar al siguiente nivel." />
+            </ui:VisualElement>
+
+            <!-- Separador vertical -->
+            <ui:VisualElement name="panelSeparator" class="panel-separator" />
+
+            <!-- Selector de dificultad (derecha) -->
+            <ui:VisualElement name="rainbowContainer" class="rainbow-container">
+                <ui:VisualElement name="rainbowBorder" class="rainbow-border" />
+                <ui:VisualElement name="modal" class="modal">
+                    <ui:Label name="kicker" class="kicker" text="BOMBERMAN" />
+                    <ui:Label name="title" class="title" text="DIFICULTAD" />
+                    <ui:Label name="subtitle" class="subtitle" text="Elige con cuánto riesgo quieres jugar" />
+                    <ui:VisualElement name="divider" class="divider" />
+
+                    <ui:Button name="btnEasy" class="diff-btn easy">
+                        <ui:VisualElement name="cardBg" class="card-bg easy-bg" />
+                        <ui:VisualElement name="chip" class="chip easy">
+                            <ui:Label name="glyph" class="chip-glyph" text="&#128737;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="texts" class="btn-texts">
+                            <ui:Label name="name" class="btn-name" text="Fácil" />
+                            <ui:Label name="desc" class="btn-desc" text="Pocos enemigos, lentos y sin trucos" />
+                        </ui:VisualElement>
+                        <ui:Label name="stat" class="btn-stat easy-stat" text="2 enem" />
+                    </ui:Button>
+
+                    <ui:Button name="btnNormal" class="diff-btn normal">
+                        <ui:VisualElement name="cardBg" class="card-bg normal-bg" />
+                        <ui:VisualElement name="chip" class="chip normal">
+                            <ui:Label name="glyph" class="chip-glyph" text="&#9876;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="texts" class="btn-texts">
+                            <ui:Label name="name" class="btn-name" text="Normal" />
+                            <ui:Label name="desc" class="btn-desc" text="La experiencia clásica de bomberman" />
+                        </ui:VisualElement>
+                        <ui:Label name="stat" class="btn-stat normal-stat" text="4 enem" />
+                    </ui:Button>
+
+                    <ui:Button name="btnHard" class="diff-btn hard">
+                        <ui:VisualElement name="cardBg" class="card-bg hard-bg" />
+                        <ui:VisualElement name="chip" class="chip hard">
+                            <ui:Label name="glyph" class="chip-glyph" text="&#128293;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="texts" class="btn-texts">
+                            <ui:Label name="name" class="btn-name" text="Difícil" />
+                            <ui:Label name="desc" class="btn-desc" text="Enemigos rápidos que esquivan bombas" />
+                        </ui:VisualElement>
+                        <ui:Label name="stat" class="btn-stat hard-stat" text="6 enem" />
+                    </ui:Button>
+
+                    <ui:Button name="btnHardcore" class="diff-btn hardcore">
+                        <ui:VisualElement name="hardcoreGlow" class="hardcore-glow" />
+                        <ui:VisualElement name="cardBg" class="card-bg hardcore-bg" />
+                        <ui:VisualElement name="chip" class="chip hardcore">
+                            <ui:Label name="glyph" class="chip-glyph" text="&#9760;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="texts" class="btn-texts">
+                            <ui:Label name="name" class="btn-name" text="Hardcore" />
+                            <ui:Label name="desc" class="btn-desc" text="Solo 1 vida. Saben hacia dónde irás" />
+                        </ui:VisualElement>
+                        <ui:Label name="stat" class="btn-stat hardcore-stat" text="8 enem · 1 vida" />
+                    </ui:Button>
+
+                    <ui:Button name="btnEndless" class="diff-btn endless">
+                        <ui:VisualElement name="cardBg" class="card-bg endless-bg" />
+                        <ui:VisualElement name="chip" class="chip endless">
+                            <ui:Label name="glyph" class="chip-glyph" text="&#8734;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="texts" class="btn-texts">
+                            <ui:Label name="name" class="btn-name" text="Modo Endless" />
+                            <ui:Label name="desc" class="btn-desc" text="Niveles infinitos. Aumenta la dificultad por nivel" />
+                        </ui:VisualElement>
+                        <ui:Label name="stat" class="btn-stat endless-stat" text="Infinito" />
+                    </ui:Button>
+
+                    <ui:VisualElement name="recordContainer" class="record-bar">
+                        <ui:Label name="recordTrophy" class="record-trophy" text="&#127942;" />
+                        <ui:Label name="lblEndlessRecord" class="record-text" text="Récord alcanzado: Nivel 1" />
+                        <ui:Label name="recordInfinity" class="record-infinity" text="&#8734;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

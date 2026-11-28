@@ -1,0 +1,414 @@
+/* ============================================================
+   Pantalla de Victoria — WinPanel.uss
+   UI Toolkit / Unity
+   ============================================================ */
+
+/* ---- Fondo oscuro con blur visual ---- */
+.win-overlay {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(2, 8, 4, 0.88);
+}
+
+/* ---- Partículas flotantes decorativas ---- */
+.particle {
+    position: absolute;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    opacity: 0.18;
+}
+.p1 { width: 180px; height: 180px; left:  2%; top:  3%; background-color: #ffd700; }
+.p2 { width: 120px; height: 120px; right: 4%; top:  8%; background-color: #00e676; }
+.p3 { width:  80px; height:  80px; left:  8%; bottom: 10%; background-color: #40c4ff; }
+.p4 { width: 200px; height: 200px; right: 2%; bottom:  4%; background-color: #ffd700; }
+.p5 { width:  60px; height:  60px; left: 38%; top:  2%; background-color: #b388ff; }
+.p6 { width:  90px; height:  90px; right:18%; bottom: 14%; background-color: #00e676; }
+
+/* ---- Tarjeta central ---- */
+.win-card {
+    position: relative;
+    width: 520px;
+    max-width: 95%;
+    padding: 36px 40px 28px;
+    background-color: rgba(8, 18, 10, 0.97);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ---- Borde animado dorado (coloreado por script C#) ---- */
+.gold-border {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    border-left-width: 3px;
+    border-right-width: 3px;
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    border-left-color: #ffd700;
+    border-top-color: #fff176;
+    border-right-color: #ffd700;
+    border-bottom-color: #f9a825;
+}
+
+/* ---- Brillo radial de fondo ---- */
+.card-glow {
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: -40px;
+    height: 180px;
+    background-color: rgba(0, 230, 118, 0.07);
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+}
+
+/* ---- Fila del trofeo ---- */
+.trophy-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+/* ---- Estrellas decorativas ---- */
+.star-deco {
+    font-size: 28px;
+    color: #ffd740;
+    margin: 0 12px;
+    -unity-text-align: middle-center;
+}
+
+/* ---- Círculo trofeo ---- */
+.trophy-circle {
+    width: 90px;
+    height: 90px;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 215, 0, 0.15);
+    border-left-width: 3px;
+    border-right-width: 3px;
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+    border-left-color: rgba(255, 215, 0, 0.50);
+    border-right-color: rgba(255, 215, 0, 0.50);
+    border-top-color: rgba(255, 241, 118, 0.70);
+    border-bottom-color: rgba(249, 168, 37, 0.40);
+}
+
+.trophy-icon {
+    font-size: 44px;
+    -unity-text-align: middle-center;
+    color: #ffd700;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Título principal ---- */
+.win-title {
+    -unity-text-align: middle-center;
+    font-size: 52px;
+    -unity-font-style: bold;
+    color: #ffd700;
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+}
+
+.win-subtitle {
+    -unity-text-align: middle-center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+/* ---- Divider decorativo ---- */
+.win-divider {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.div-line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: rgba(255, 215, 0, 0.20);
+}
+
+.div-star {
+    font-size: 14px;
+    color: rgba(255, 215, 0, 0.55);
+    margin: 0 12px;
+    -unity-text-align: middle-center;
+}
+
+/* ---- Fila de stats ---- */
+.stats-row {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.stat-chip {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-left: 4px;
+    margin-right: 4px;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    min-height: 115px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(255, 255, 255, 0.09);
+    border-right-color: rgba(255, 255, 255, 0.09);
+    border-top-color: rgba(255, 255, 255, 0.13);
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    overflow: hidden;
+}
+
+/* ---- Badge cuadrado del icono (esquina sup-izq) ---- */
+.stat-icon-badge {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    align-self: flex-start;
+    border-top-width: 1px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+}
+
+/* Red — Enemigos */
+.badge--red {
+    background-color: rgba(255, 23, 68, 0.28);
+    border-top-color: rgba(255, 128, 171, 0.55);
+    border-left-color: rgba(255, 23, 68, 0.40);
+    border-right-color: rgba(255, 23, 68, 0.40);
+    border-bottom-color: rgba(136, 0, 27, 0.55);
+}
+
+/* Naranja — Bombas */
+.badge--orange {
+    background-color: rgba(255, 145, 0, 0.28);
+    border-top-color: rgba(255, 209, 128, 0.55);
+    border-left-color: rgba(255, 145, 0, 0.40);
+    border-right-color: rgba(255, 145, 0, 0.40);
+    border-bottom-color: rgba(153, 76, 0, 0.55);
+}
+
+/* Verde — Vidas */
+.badge--green {
+    background-color: rgba(0, 200, 83, 0.28);
+    border-top-color: rgba(105, 240, 174, 0.55);
+    border-left-color: rgba(0, 230, 118, 0.40);
+    border-right-color: rgba(0, 230, 118, 0.40);
+    border-bottom-color: rgba(0, 80, 30, 0.55);
+}
+
+/* Azul — Salida */
+.badge--blue {
+    background-color: rgba(40, 180, 255, 0.22);
+    border-top-color: rgba(120, 220, 255, 0.55);
+    border-left-color: rgba(64, 196, 255, 0.38);
+    border-right-color: rgba(64, 196, 255, 0.38);
+    border-bottom-color: rgba(0, 80, 160, 0.50);
+}
+
+/* Dorado — Resultado */
+.badge--gold {
+    background-color: rgba(255, 210, 0, 0.22);
+    border-top-color: rgba(255, 241, 118, 0.60);
+    border-left-color: rgba(255, 215, 0, 0.42);
+    border-right-color: rgba(255, 215, 0, 0.42);
+    border-bottom-color: rgba(160, 110, 0, 0.50);
+}
+
+.stat-icon {
+    font-size: 16px;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.stat-text-col {
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.stat-label {
+    font-size: 9px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.45);
+    -unity-text-align: middle-left;
+    margin-bottom: 2px;
+    white-space: normal;
+}
+
+.stat-value {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: rgba(255, 255, 255, 0.95);
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+.stat-value--win {
+    color: #69f0ae;
+}
+
+/* ---- Fila de botones ---- */
+.btn-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 16px;
+}
+
+/* ---- Botones de acción ---- */
+.win-btn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 56px;
+    margin-bottom: 10px;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    transition: scale 0.15s ease-out, opacity 0.15s ease-out;
+}
+
+.win-btn--primary {
+    background-color: rgba(0, 200, 83, 0.90);
+    border-top-width: 1px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-top-color: rgba(105, 240, 174, 0.60);
+    border-left-color: rgba(0, 230, 118, 0.40);
+    border-right-color: rgba(0, 230, 118, 0.40);
+    border-bottom-color: rgba(0, 100, 40, 0.80);
+}
+
+.win-btn--primary:hover {
+    scale: 1.02;
+    background-color: rgba(0, 230, 118, 1.0);
+}
+
+.win-btn--primary:active {
+    scale: 0.97;
+}
+
+.win-btn--secondary {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-top-width: 1px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-top-color: rgba(255, 255, 255, 0.14);
+    border-left-color: rgba(255, 255, 255, 0.08);
+    border-right-color: rgba(255, 255, 255, 0.08);
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.win-btn--secondary:hover {
+    scale: 1.015;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.win-btn--secondary:active {
+    scale: 0.97;
+}
+
+.win-btn-icon {
+    font-size: 18px;
+    color: rgba(5, 20, 8, 0.90);
+    margin-right: 10px;
+    -unity-text-align: middle-center;
+}
+
+.win-btn-icon--sec {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.win-btn-label {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgba(5, 20, 8, 0.95);
+    -unity-text-align: middle-center;
+    letter-spacing: 1px;
+}
+
+.win-btn-label--sec {
+    color: rgba(255, 255, 255, 0.80);
+    font-size: 16px;
+}
+
+/* ---- Footer ---- */
+.win-footer {
+    -unity-text-align: middle-center;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.25);
+    letter-spacing: 1px;
+}
+
+/* ---- Animacion de entrada ---- */
+.win-card {
+    opacity: 0;
+    translate: 0 30px;
+    scale: 0.92;
+    transition: opacity 0.5s ease-out, translate 0.5s ease-out, scale 0.5s ease-out;
+}
+
+.win-card.show {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+}

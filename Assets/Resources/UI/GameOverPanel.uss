@@ -1,0 +1,476 @@
+/* ============================================================
+   Fin de partida — GameOverPanel.uss (Arcade / Cyberpunk Pro)
+   UI Toolkit / Unity 6000.3
+   IMPORTANTE: go-overlay usa flex-grow:1 (NO position:absolute)
+   porque el TemplateContainer padre no tiene tamaño propio.
+   ============================================================ */
+
+/* ---- Variables de acento por variante ---- */
+.go-card {
+    --accent: #ff2d55;
+    --accent-bright: #ff6b81;
+    --accent-soft: rgba(255, 45, 85, 0.45);
+    --accent-glow: rgba(255, 45, 85, 0.18);
+    --chip-bg: rgba(255, 45, 85, 0.15);
+}
+
+.level-clear .go-card {
+    --accent: #b388ff;
+    --accent-bright: #d0b8ff;
+    --accent-soft: rgba(179, 136, 255, 0.45);
+    --accent-glow: rgba(179, 136, 255, 0.18);
+    --chip-bg: rgba(179, 136, 255, 0.15);
+}
+
+/* ---- Overlay: DEBE usar flex-grow (no position:absolute) ---- */
+.go-overlay {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(5, 7, 18, 0.94);
+}
+
+/* ---- Ascuas decorativas (absolutas dentro del overlay) ---- */
+.ember {
+    position: absolute;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    opacity: 0.10;
+}
+.e1 { width: 220px; height: 220px; left: 2%; top: 3%; background-color: #ff2d55; }
+.e2 { width: 140px; height: 140px; right: 4%; top: 8%; background-color: #b388ff; }
+.e3 { width: 90px; height: 90px; left: 8%; bottom: 10%; background-color: #ff6b35; }
+.e4 { width: 230px; height: 230px; right: 1%; bottom: 3%; background-color: #ff1744; }
+.e5 { width: 70px; height: 70px; left: 42%; top: 2%; background-color: #7c4dff; }
+.e6 { width: 110px; height: 110px; right: 18%; bottom: 15%; background-color: #ff9100; }
+
+/* ---- Tarjeta Central ---- */
+.go-card {
+    position: relative;
+    width: 500px;
+    max-width: 94%;
+    padding: 26px 30px 20px;
+    background-color: #0c0f24;
+    border-left-width: 5px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 3px;
+    border-left-color: var(--accent);
+    border-right-color: rgba(255, 255, 255, 0.08);
+    border-top-color: rgba(255, 255, 255, 0.16);
+    border-bottom-color: rgba(0, 0, 0, 0.7);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 24px;
+    align-items: center;
+    overflow: hidden;
+    opacity: 1;
+}
+
+.go-card.show {
+    opacity: 1;
+}
+
+/* Borde de acento animado (colorea C#) */
+.go-accent {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 24px;
+    border-left-color: var(--accent);
+    border-top-color: var(--accent-soft);
+    border-right-color: var(--accent-soft);
+    border-bottom-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Brillo central radial */
+.go-glow {
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    top: -40px;
+    height: 180px;
+    background-color: var(--accent-glow);
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+}
+
+/* ---- Encabezado con Icono ---- */
+.go-icon-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.go-deco {
+    font-size: 20px;
+    color: var(--accent-soft);
+    margin: 0 10px;
+    -unity-text-align: middle-center;
+}
+
+.go-icon-circle {
+    width: 68px;
+    height: 68px;
+    border-top-left-radius: 34px;
+    border-top-right-radius: 34px;
+    border-bottom-left-radius: 34px;
+    border-bottom-right-radius: 34px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--chip-bg);
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-left-color: var(--accent-soft);
+    border-right-color: rgba(0, 0, 0, 0.4);
+    border-top-color: var(--accent-bright);
+    border-bottom-color: rgba(0, 0, 0, 0.55);
+}
+
+.go-icon-glyph {
+    font-size: 34px;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+    color: var(--accent);
+}
+
+/* ---- Titulos ---- */
+.go-title {
+    -unity-text-align: middle-center;
+    font-size: 34px;
+    -unity-font-style: bold;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    margin-bottom: 3px;
+    white-space: normal;
+}
+
+.go-subtitle {
+    -unity-text-align: middle-center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.58);
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    white-space: normal;
+}
+
+/* ---- Divisor Decorativo ---- */
+.go-divider {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.go-div-line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: var(--accent-soft);
+}
+
+.go-div-star {
+    font-size: 12px;
+    color: var(--accent);
+    margin: 0 10px;
+    -unity-text-align: middle-center;
+}
+
+/* ---- Grilla de Estadisticas ---- */
+.go-stats {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.go-stat {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+    margin-right: 4px;
+    padding: 10px 4px;
+    min-height: 80px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-left-width: 3px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: var(--accent-soft);
+    border-right-color: rgba(255, 255, 255, 0.05);
+    border-top-color: rgba(255, 255, 255, 0.08);
+    border-bottom-color: rgba(0, 0, 0, 0.4);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 6px;
+}
+
+.go-stat-badge {
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 28px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+}
+
+.badge--red {
+    background-color: rgba(255, 45, 85, 0.28);
+    border-top-color: rgba(255, 138, 158, 0.45);
+    border-left-color: rgba(255, 45, 85, 0.40);
+    border-right-color: rgba(255, 45, 85, 0.40);
+    border-bottom-color: rgba(120, 0, 26, 0.55);
+}
+
+.badge--orange {
+    background-color: rgba(255, 145, 0, 0.28);
+    border-top-color: rgba(255, 209, 128, 0.45);
+    border-left-color: rgba(255, 145, 0, 0.40);
+    border-right-color: rgba(255, 145, 0, 0.40);
+    border-bottom-color: rgba(140, 70, 0, 0.55);
+}
+
+.badge--blue {
+    background-color: rgba(64, 196, 255, 0.22);
+    border-top-color: rgba(130, 224, 255, 0.45);
+    border-left-color: rgba(64, 196, 255, 0.38);
+    border-right-color: rgba(64, 196, 255, 0.38);
+    border-bottom-color: rgba(0, 80, 160, 0.55);
+}
+
+.badge--green {
+    background-color: rgba(179, 136, 255, 0.24);
+    border-top-color: rgba(216, 196, 255, 0.45);
+    border-left-color: rgba(179, 136, 255, 0.40);
+    border-right-color: rgba(179, 136, 255, 0.40);
+    border-bottom-color: rgba(88, 60, 150, 0.55);
+}
+
+.go-stat-icon {
+    font-size: 13px;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.go-stat-label {
+    font-size: 9px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.48);
+    -unity-text-align: middle-center;
+    margin-bottom: 2px;
+    white-space: normal;
+}
+
+.go-stat-value {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: #ffffff;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* ---- Banner de Record Endless ---- */
+.go-record {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 8px 14px;
+    background-color: rgba(24, 14, 44, 0.92);
+    border-left-width: 4px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 2px;
+    border-left-color: var(--accent);
+    border-right-color: rgba(255, 255, 255, 0.07);
+    border-top-color: var(--accent-soft);
+    border-bottom-color: rgba(0, 0, 0, 0.5);
+    border-top-left-radius: 4px;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 4px;
+    opacity: 1;
+}
+
+.go-record.show {
+    opacity: 1;
+}
+
+.go-record-trophy {
+    font-size: 18px;
+    margin-right: 8px;
+    color: #ffd54f;
+    -unity-text-align: middle-center;
+}
+
+.go-record-inf {
+    font-size: 16px;
+    margin-left: 8px;
+    color: var(--accent);
+    -unity-text-align: middle-center;
+}
+
+.go-record-text-col {
+    flex-direction: column;
+    flex-grow: 1;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.go-record-kicker {
+    font-size: 8px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 1px;
+    white-space: normal;
+}
+
+.go-record-text {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: #f2ecff;
+    white-space: normal;
+}
+
+/* ---- Fila de Botones ---- */
+.go-btn-row {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+/* Override completo del Button de Unity UI Toolkit */
+.go-btn {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-left: 5px;
+    margin-right: 5px;
+    height: 48px;
+    min-height: 48px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    background-image: none;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 14px;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 6px;
+    transition-property: scale, background-color;
+    transition-duration: 0.15s, 0.18s;
+    transition-timing-function: ease-out;
+}
+
+.go-btn--primary {
+    background-color: var(--accent);
+    border-top-width: 1px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 3px;
+    border-top-color: var(--accent-bright);
+    border-left-color: rgba(255, 255, 255, 0.22);
+    border-right-color: rgba(0, 0, 0, 0.35);
+    border-bottom-color: rgba(0, 0, 0, 0.6);
+}
+
+.go-btn--primary:hover {
+    scale: 1.02;
+    background-color: var(--accent-bright);
+}
+
+.go-btn--primary:active {
+    scale: 0.97;
+}
+
+.go-btn--secondary {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-top-width: 1px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-top-color: rgba(255, 255, 255, 0.18);
+    border-left-color: rgba(255, 255, 255, 0.10);
+    border-right-color: rgba(0, 0, 0, 0.3);
+    border-bottom-color: rgba(0, 0, 0, 0.5);
+}
+
+.go-btn--secondary:hover {
+    scale: 1.015;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.go-btn--secondary:active {
+    scale: 0.97;
+}
+
+.go-btn-icon {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.95);
+    margin-right: 8px;
+    -unity-text-align: middle-center;
+}
+
+.go-btn-icon--sec {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.go-btn-label {
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: rgba(255, 255, 255, 0.95);
+    -unity-text-align: middle-center;
+    letter-spacing: 0.5px;
+    white-space: normal;
+}
+
+.go-btn-label--sec {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+}
+
+/* ---- Footer ---- */
+.go-footer {
+    -unity-text-align: middle-center;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.38);
+    letter-spacing: 0.4px;
+    white-space: normal;
+    margin-top: 2px;
+}

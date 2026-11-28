@@ -1,0 +1,1026 @@
+/* ============================================================
+   Selector de dificultad — UI Toolkit (Diseño Pro + Rainbow Border)
+   Cargado en runtime desde Resources/UI/DifficultyPanel.uss
+   ============================================================ */
+
+/* ---- Fondo atenuado ---- */
+.dim-overlay {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgba(8, 10, 18, 0.92);
+}
+
+/* ---- Fila exterior: controles | separador | selector ---- */
+.outer-row {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+}
+
+/* ---- Separador vertical entre paneles ---- */
+.panel-separator {
+    width: 1px;
+    background-color: rgba(255, 255, 255, 0.10);
+    margin-left: 16px;
+    margin-right: 16px;
+    align-self: stretch;
+}
+
+/* ============================================================
+   PANEL DE CONTROLES (izquierda)
+   ============================================================ */
+.controls-panel {
+    width: 240px;
+    min-width: 240px;
+    max-width: 240px;
+    padding: 20px 16px 16px;
+    background-color: rgba(12, 14, 24, 0.97);
+    border-top-left-radius: 17px;
+    border-top-right-radius: 17px;
+    border-bottom-left-radius: 17px;
+    border-bottom-right-radius: 17px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(100, 120, 255, 0.18);
+    border-right-color: rgba(100, 120, 255, 0.12);
+    border-top-color: rgba(100, 120, 255, 0.22);
+    border-bottom-color: rgba(100, 120, 255, 0.08);
+    justify-content: flex-start;
+    overflow: hidden;
+    opacity: 0;
+    translate: 0 16px;
+    transition: opacity 0.35s ease-out, translate 0.35s ease-out;
+}
+
+.controls-panel.show {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.controls-title {
+    -unity-text-align: middle-center;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: rgba(140, 160, 255, 0.70);
+    margin-bottom: 10px;
+    -unity-font-style: bold;
+}
+
+.controls-divider {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.10);
+    margin-bottom: 12px;
+}
+
+/* ---- Fila de control ---- */
+.control-row {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+/* ---- Grupo de teclas WASD ---- */
+.key-group {
+    flex-direction: column;
+    align-items: center;
+    margin-right: 12px;
+}
+
+.key-row {
+    flex-direction: row;
+}
+
+/* ---- Badge de tecla ---- */
+.key-badge {
+    width: 26px;
+    height: 26px;
+    margin: 2px;
+    background-color: rgba(255, 255, 255, 0.10);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 2px;
+    border-left-color: rgba(255, 255, 255, 0.25);
+    border-right-color: rgba(255, 255, 255, 0.12);
+    border-top-color: rgba(255, 255, 255, 0.30);
+    border-bottom-color: rgba(0, 0, 0, 0.50);
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    -unity-text-align: middle-center;
+    font-size: 10px;
+    -unity-font-style: bold;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.key-badge--large {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+    margin-right: 14px;
+    background-color: rgba(255, 200, 50, 0.15);
+    border-top-color: rgba(255, 200, 50, 0.40);
+    border-left-color: rgba(255, 200, 50, 0.30);
+    border-right-color: rgba(255, 200, 50, 0.18);
+    border-bottom-color: rgba(0, 0, 0, 0.60);
+    color: #ffd740;
+}
+
+/* ---- Información del control ---- */
+.ctrl-info {
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+}
+
+.ctrl-label {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 2px;
+    white-space: normal;
+}
+
+.ctrl-desc {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.42);
+    white-space: normal;
+    -unity-text-overflow-position: end;
+}
+
+.ctrl-desc--center {
+    -unity-text-align: middle-center;
+    margin-top: 6px;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.45);
+    white-space: normal;
+}
+
+/* ---- Tips ---- */
+.ctrl-tip {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.50);
+    margin-bottom: 5px;
+    padding-left: 2px;
+    white-space: normal;
+    overflow: hidden;
+}
+
+/* ---- Sección OBJETIVO ---- */
+.ctrl-objective {
+    -unity-text-align: middle-center;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(255, 220, 80, 0.65);
+    -unity-font-style: bold;
+    margin-top: 2px;
+    margin-bottom: 6px;
+}
+
+/* ============================================================
+   SELECTOR DE DIFICULTAD (derecha)
+   ============================================================ */
+
+/* ---- Contenedor con marco arcoíris ---- */
+.rainbow-container {
+    position: relative;
+    padding: 3px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+/* ---- Borde arcoíris animado por script C# ---- */
+.rainbow-border {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-left-width: 3px;
+    border-right-width: 3px;
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-left-color: #ff0055;
+    border-top-color: #00e5ff;
+    border-right-color: #76ff03;
+    border-bottom-color: #ffea00;
+}
+
+/* ---- Tarjeta modal ---- */
+.modal {
+    width: 460px;
+    max-width: 100%;
+    padding: 26px 28px 18px;
+    background-color: rgba(14, 16, 26, 0.97);
+    border-top-left-radius: 17px;
+    border-top-right-radius: 17px;
+    border-bottom-left-radius: 17px;
+    border-bottom-right-radius: 17px;
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.96;
+    transition: opacity 0.35s ease-out, translate 0.35s ease-out, scale 0.35s ease-out;
+}
+
+.modal.show {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+}
+
+/* ---- Cabecera ---- */
+.kicker {
+    -unity-text-align: middle-center;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 6px;
+}
+
+.title {
+    -unity-text-align: middle-center;
+    font-size: 30px;
+    -unity-font-style: bold;
+    letter-spacing: 3px;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    -unity-text-align: middle-center;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 14px;
+}
+
+.divider {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.15);
+    margin-bottom: 14px;
+}
+
+/* ---- Colores de acento por dificultad ---- */
+.easy { --accent: #00e676; }
+.normal { --accent: #ffc400; }
+.hard { --accent: #ff1744; }
+.hardcore { --accent: #ff9100; }
+.endless { --accent: #b388ff; }
+
+/* ---- Botones de dificultad ---- */
+.diff-btn {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    height: 56px;
+    min-height: 56px;
+    padding: 0 14px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-left-width: 1.5px;
+    border-right-width: 1.5px;
+    border-top-width: 1.5px;
+    border-bottom-width: 1.5px;
+    border-left-color: rgba(255, 255, 255, 0.08);
+    border-right-color: rgba(255, 255, 255, 0.08);
+    border-top-color: rgba(255, 255, 255, 0.12);
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    opacity: 0;
+    translate: 0 14px;
+    transition: opacity 0.3s ease-out, translate 0.3s ease-out, scale 0.3s ease-out,
+                background-color 0.18s ease-out, border-top-color 0.25s ease-out, border-bottom-color 0.25s ease-out,
+                border-left-color 0.25s ease-out, border-right-color 0.25s ease-out;
+}
+
+.diff-btn.show {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.diff-btn.show:hover {
+    translate: 6px 0;
+    scale: 1.018;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.diff-btn.show:active {
+    scale: 0.985;
+}
+
+/* ---- Fondos/Acentos especiales únicos por tarjeta ---- */
+.card-bg {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    opacity: 0.06;
+}
+
+.easy-bg { background-color: #00e676; }
+.normal-bg { background-color: #ffc400; }
+.hard-bg { background-color: #ff1744; }
+.hardcore-bg { background-color: #ff9100; }
+.endless-bg { background-color: #b388ff; }
+
+.diff-btn.easy {
+    border-left-color: rgba(0, 230, 118, 0.4);
+    border-left-width: 4px;
+}
+.diff-btn.normal {
+    border-left-color: rgba(255, 196, 0, 0.4);
+    border-left-width: 4px;
+}
+.diff-btn.hard {
+    border-left-color: rgba(255, 23, 68, 0.4);
+    border-left-width: 4px;
+}
+.diff-btn.hardcore {
+    border-left-color: rgba(255, 145, 0, 0.6);
+    border-left-width: 4px;
+}
+.diff-btn.endless {
+    border-left-color: rgba(179, 136, 255, 0.6);
+    border-left-width: 4px;
+}
+
+.diff-btn.easy:hover { border-left-color: #00e676; border-top-color: rgba(0, 230, 118, 0.5); }
+.diff-btn.normal:hover { border-left-color: #ffc400; border-top-color: rgba(255, 196, 0, 0.5); }
+.diff-btn.hard:hover { border-left-color: #ff1744; border-top-color: rgba(255, 23, 68, 0.5); }
+.diff-btn.hardcore:hover { border-left-color: #ff9100; border-top-color: rgba(255, 145, 0, 0.7); }
+.diff-btn.endless:hover { border-left-color: #b388ff; border-top-color: rgba(179, 136, 255, 0.7); }
+
+/* ---- Chip de color con icono ---- */
+.chip {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin-right: 14px;
+    background-color: var(--accent);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.chip-glyph {
+    -unity-text-align: middle-center;
+    font-size: 17px;
+    color: #0b0e14;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Textos del boton ---- */
+.btn-texts {
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.btn-name {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: #ffffff;
+    margin-bottom: 2px;
+    transition: color 0.18s ease-out;
+}
+
+.diff-btn.show:hover .btn-name {
+    color: var(--accent);
+}
+
+.btn-desc {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.50);
+}
+
+.btn-stat {
+    font-size: 11px;
+    -unity-font-style: bold;
+    padding: 3px 8px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+.easy-stat { color: #00e676; background-color: rgba(0, 230, 118, 0.12); }
+.normal-stat { color: #ffc400; background-color: rgba(255, 196, 0, 0.12); }
+.hard-stat { color: #ff1744; background-color: rgba(255, 23, 68, 0.12); }
+.hardcore-stat { color: #ff9100; background-color: rgba(255, 145, 0, 0.18); }
+.endless-stat { color: #b388ff; background-color: rgba(179, 136, 255, 0.18); }
+
+/* ---- Brillo pulsante del boton Hardcore ---- */
+.hardcore-glow {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    background-color: rgba(255, 100, 25, 0.25);
+    opacity: 0;
+}
+
+/* ============================================================
+   REWORK DEL PANEL DERECHO: SELECTOR DE DIFICULTAD
+   Los controles de la izquierda conservan sus estilos originales.
+   ============================================================ */
+.rainbow-container {
+    width: 520px;
+    padding: 3px;
+    background-color: rgba(9, 12, 20, 0.94);
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+}
+
+.rainbow-border {
+    border-left-width: 3px;
+    border-right-width: 3px;
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+}
+
+.modal {
+    width: 514px;
+    padding: 30px 32px 20px;
+    background-color: rgba(11, 14, 22, 0.985);
+    border-top-left-radius: 19px;
+    border-top-right-radius: 19px;
+    border-bottom-left-radius: 19px;
+    border-bottom-right-radius: 19px;
+}
+
+.kicker {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 8px;
+}
+
+.title {
+    font-size: 31px;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.66);
+    margin-bottom: 18px;
+}
+
+.divider {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.10);
+    margin-bottom: 16px;
+}
+
+.diff-btn {
+    height: 56px;
+    min-height: 56px;
+    margin-bottom: 9px;
+    padding: 0 14px;
+    background-color: rgba(255, 255, 255, 0.055);
+    border-left-width: 4px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.diff-btn.show:hover {
+    translate: 0 -2px;
+    scale: 1.012;
+}
+
+.card-bg {
+    opacity: 0.18;
+}
+
+.easy-bg { background-color: #32d583; }
+.normal-bg { background-color: #f4bd3c; }
+.hard-bg { background-color: #ee5365; }
+.hardcore-bg { background-color: #ff6b2c; }
+.endless-bg { background-color: #9f86e8; }
+
+.chip {
+    width: 37px;
+    height: 37px;
+    margin-right: 15px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.chip-glyph {
+    font-size: 18px;
+}
+
+.btn-texts {
+    align-items: flex-start;
+}
+
+.btn-name {
+    font-size: 17px;
+    margin-bottom: 3px;
+}
+
+.btn-desc {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.66);
+}
+
+.btn-stat {
+    font-size: 11px;
+    padding: 4px 9px;
+    margin-left: 8px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.easy-stat { color: #65f2a7; background-color: rgba(0, 130, 70, 0.45); }
+.normal-stat { color: #ffe18a; background-color: rgba(160, 110, 0, 0.45); }
+.hard-stat { color: #ff99a5; background-color: rgba(150, 20, 45, 0.48); }
+.hardcore-stat { color: #ffd0a6; background-color: rgba(170, 65, 15, 0.56); }
+.endless-stat { color: #e0d2ff; background-color: rgba(105, 75, 165, 0.58); }
+
+
+
+/* ============================================================
+   REDISEÑO RADICAL: PANEL ARCADE / CYBERPUNK
+   ============================================================ */
+.rainbow-container {
+    width: 555px;
+    padding: 5px;
+    background-color: rgba(3, 5, 16, 0.98);
+    border-top-left-radius: 30px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 30px;
+}
+
+.rainbow-border {
+    border-left-width: 5px;
+    border-right-width: 5px;
+    border-top-width: 5px;
+    border-bottom-width: 5px;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 30px;
+}
+
+.modal {
+    width: 545px;
+    padding: 28px 30px 24px;
+    background-color: rgba(9, 10, 27, 0.99);
+    border-top-left-radius: 25px;
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 25px;
+}
+
+.kicker {
+    -unity-text-align: middle-left;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #5cf2ff;
+    margin-left: 5px;
+    margin-bottom: 5px;
+}
+
+.title {
+    -unity-text-align: middle-left;
+    font-size: 36px;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-left: 2px;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    -unity-text-align: middle-left;
+    font-size: 13px;
+    color: #aeb9d7;
+    margin-left: 5px;
+    margin-bottom: 17px;
+}
+
+.divider {
+    height: 3px;
+    background-color: #202b58;
+    margin-bottom: 17px;
+}
+
+.diff-btn {
+    height: 64px;
+    min-height: 64px;
+    margin-bottom: 10px;
+    padding: 0 17px;
+    background-color: #151a35;
+    border-left-width: 6px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 3px;
+    border-left-color: #556080;
+    border-right-color: #2c355f;
+    border-top-color: #35406b;
+    border-bottom-color: #070916;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 17px;
+    border-bottom-left-radius: 17px;
+    border-bottom-right-radius: 4px;
+}
+
+.diff-btn.show:hover {
+    translate: 8px 0;
+    scale: 1.025;
+    background-color: #222b54;
+}
+
+.card-bg {
+    opacity: 0.30;
+}
+
+.chip {
+    width: 44px;
+    height: 44px;
+    margin-right: 17px;
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-left-color: rgba(255,255,255,0.45);
+    border-right-color: rgba(0,0,0,0.25);
+    border-top-color: rgba(255,255,255,0.65);
+    border-bottom-color: rgba(0,0,0,0.4);
+}
+
+.chip-glyph {
+    font-size: 21px;
+    color: #10162e;
+}
+
+.btn-name {
+    font-size: 19px;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+}
+
+.btn-desc {
+    font-size: 12px;
+    color: #d2d8ed;
+}
+
+.btn-stat {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 4px;
+    border-left-width: 1px;
+    border-top-width: 1px;
+    border-left-color: rgba(255,255,255,0.18);
+    border-top-color: rgba(255,255,255,0.22);
+}
+
+.diff-btn.easy { border-left-color: #00e676; }
+.diff-btn.normal { border-left-color: #ffd21f; }
+.diff-btn.hard { border-left-color: #ff3158; }
+.diff-btn.hardcore { border-left-color: #ff741f; }
+.diff-btn.endless { border-left-color: #b68cff; }
+
+.easy-bg { background-color: #00b96b; }
+.normal-bg { background-color: #c18b10; }
+.hard-bg { background-color: #b52d4b; }
+.hardcore-bg { background-color: #bd4a1d; }
+.endless-bg { background-color: #7350a9; }
+
+
+
+/* ============================================================
+   RECORD ENDLESS — PIE DE LA CARD (fuera del boton)
+   La franja vive en el flujo del modal, justo debajo del boton
+   Endless, con la misma familia visual (accento purpura, fondo
+   y esquinas asimetricas de las cards). Al NO estar dentro del
+   Button, su altura, padding y aire inferior son 100% predecibles:
+   nunca se recorta por el overflow:hidden del boton.
+   ============================================================ */
+
+/* ---- Franja del record (pie de la card Endless) ---- */
+.record-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 6px;
+    /* Mismo padding horizontal que .diff-btn (18px) para que el trofeo
+       quede alineado con el chip de la card Endless. */
+    padding: 6px 17px 8px;
+    background-color: #1b2046;
+    border-left-width: 6px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 3px;
+    border-left-color: #b68cff;
+    border-right-color: #2c355f;
+    border-top-color: rgba(182, 140, 255, 0.45);
+    border-bottom-color: #070916;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: 17px;
+    border-bottom-right-radius: 4px;
+}
+
+.record-trophy {
+    font-size: 13px;
+    margin-right: 8px;
+    color: #ffd54f;
+}
+
+.record-infinity {
+    font-size: 13px;
+    margin-left: 8px;
+    color: rgba(200, 170, 255, 0.55);
+}
+
+.record-text {
+    font-size: 12px;
+    -unity-font-style: bold;
+    letter-spacing: 0.4px;
+    color: #ece4ff;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    -unity-text-align: middle-center;
+}
+
+/* Pulso suave del record: lo anima C# (PulseEndlessRecord) con el
+   mismo patron que PulseHardcore, porque USS no soporta @keyframes
+   en esta version de Unity (6000.3.11f1). */
+
+/* ============================================================
+   VERSION GRANDE — la UI se amplio para que no se vea tan chica.
+   Los bloques anteriores compactaban el panel (pensando en 720p) y
+   encogian titulo, botones y textos; este bloque final define un
+   diseno mas grande + una escala global de .outer-row. Con estas
+   medidas el panel entra holgado en 1280x720 y tiene presencia en
+   1080p. El fondo atenuado (.dim-overlay) queda a pantalla completa.
+   ============================================================ */
+
+/* ---- Escala global de ambos paneles ---- */
+.outer-row {
+    scale: 1.12;
+    transform-origin: center;
+}
+
+/* ---- Selector de dificultad (derecha) ---- */
+.rainbow-container {
+    width: 630px;
+    padding: 6px;
+    border-top-left-radius: 32px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 32px;
+}
+
+.rainbow-border {
+    border-left-width: 6px;
+    border-right-width: 6px;
+    border-top-width: 6px;
+    border-bottom-width: 6px;
+    border-top-left-radius: 32px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 32px;
+}
+
+.modal {
+    width: 618px;
+    padding: 26px 30px 22px;
+    background-color: rgba(9, 10, 27, 0.99);
+    border-top-left-radius: 26px;
+    border-top-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 26px;
+}
+
+.kicker {
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-left: 6px;
+    margin-bottom: 4px;
+}
+
+.title {
+    font-size: 37px;
+    letter-spacing: 1px;
+    margin-left: 3px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 14.5px;
+    margin-left: 6px;
+    margin-bottom: 16px;
+}
+
+.divider {
+    height: 3px;
+    margin-bottom: 15px;
+}
+
+.diff-btn {
+    height: 64px;
+    min-height: 64px;
+    margin-bottom: 9px;
+    padding: 0 18px;
+    border-left-width: 7px;
+    border-bottom-width: 3px;
+}
+
+.diff-btn.show:hover {
+    translate: 9px 0;
+    scale: 1.025;
+}
+
+.card-bg {
+    opacity: 0.30;
+}
+
+.chip {
+    width: 46px;
+    height: 46px;
+    margin-right: 16px;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+}
+
+.chip-glyph {
+    font-size: 23px;
+}
+
+.btn-name {
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+}
+
+.btn-desc {
+    font-size: 12.5px;
+}
+
+.btn-stat {
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border-left-width: 1px;
+    border-top-width: 1px;
+    border-left-color: rgba(255,255,255,0.18);
+    border-top-color: rgba(255,255,255,0.22);
+}
+
+/* ---- Franja del record Endless ---- */
+.record-bar {
+    margin-top: 8px;
+    padding: 7px 18px 9px;
+    border-left-width: 7px;
+    border-bottom-width: 3px;
+}
+
+.record-trophy {
+    font-size: 15px;
+    margin-right: 9px;
+}
+
+.record-infinity {
+    font-size: 15px;
+    margin-left: 9px;
+}
+
+.record-text {
+    font-size: 13.5px;
+}
+
+/* ---- Panel de controles (izquierda) ---- */
+.controls-panel {
+    width: 290px;
+    min-width: 290px;
+    max-width: 290px;
+    padding: 22px 18px 18px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.panel-separator {
+    margin-left: 22px;
+    margin-right: 22px;
+}
+
+.controls-title {
+    font-size: 13px;
+    letter-spacing: 6px;
+    margin-bottom: 12px;
+}
+
+.controls-divider {
+    margin-bottom: 14px;
+}
+
+.control-row {
+    margin-bottom: 15px;
+}
+
+.key-group {
+    margin-right: 14px;
+}
+
+.key-badge {
+    width: 31px;
+    height: 31px;
+    margin: 2px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    font-size: 12px;
+}
+
+.key-badge--large {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+    margin-right: 16px;
+}
+
+.ctrl-label {
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+.ctrl-desc {
+    font-size: 12px;
+}
+
+.ctrl-desc--center {
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.ctrl-tip {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.ctrl-objective {
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-top: 3px;
+    margin-bottom: 8px;
+}

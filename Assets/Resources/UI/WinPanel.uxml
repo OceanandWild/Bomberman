@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="winOverlay" class="win-overlay">
+
+        <!-- Partículas decorativas de fondo -->
+        <ui:VisualElement name="particle1"  class="particle p1" />
+        <ui:VisualElement name="particle2"  class="particle p2" />
+        <ui:VisualElement name="particle3"  class="particle p3" />
+        <ui:VisualElement name="particle4"  class="particle p4" />
+        <ui:VisualElement name="particle5"  class="particle p5" />
+        <ui:VisualElement name="particle6"  class="particle p6" />
+
+        <!-- Tarjeta central -->
+        <ui:VisualElement name="winCard" class="win-card">
+
+            <!-- Borde dorado animado -->
+            <ui:VisualElement name="goldBorder" class="gold-border" />
+
+            <!-- Brillo interior de fondo -->
+            <ui:VisualElement name="cardGlow" class="card-glow" />
+
+            <!-- Header: icono trofeo + estrellas -->
+            <ui:VisualElement name="trophyRow" class="trophy-row">
+                <ui:Label name="starLeft"  class="star-deco star-left"  text="&#11088;" />
+                <ui:VisualElement name="trophyCircle" class="trophy-circle">
+                    <ui:Label name="trophyIcon" class="trophy-icon" text="&#127942;" />
+                </ui:VisualElement>
+                <ui:Label name="starRight" class="star-deco star-right" text="&#11088;" />
+            </ui:VisualElement>
+
+            <!-- Título -->
+            <ui:Label name="winTitle"    class="win-title"    text="&#161;GANASTE!" />
+            <ui:Label name="winSubtitle" class="win-subtitle" text="Nivel completado con éxito" />
+
+            <!-- Divider decorativo -->
+            <ui:VisualElement name="winDivider" class="win-divider">
+                <ui:VisualElement name="divLine1" class="div-line" />
+                <ui:Label name="divStar" class="div-star" text="&#10022;" />
+                <ui:VisualElement name="divLine2" class="div-line" />
+            </ui:VisualElement>
+
+            <!-- Fila de stats -->
+            <ui:VisualElement name="statsRow" class="stats-row">
+                <ui:VisualElement name="statEnemies" class="stat-chip">
+                    <ui:VisualElement name="statEnemiesBadge" class="stat-icon-badge badge--red">
+                        <ui:Label name="statEnemiesIcon" class="stat-icon" text="&#9760;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat-text-col">
+                        <ui:Label name="statEnemiesLabel" class="stat-label" text="Enemigos" />
+                        <ui:Label name="statEnemiesValue" class="stat-value" text="0" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="statBombs" class="stat-chip">
+                    <ui:VisualElement name="statBombsBadge" class="stat-icon-badge badge--orange">
+                        <ui:Label name="statBombsIcon" class="stat-icon" text="&#128163;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat-text-col">
+                        <ui:Label name="statBombsLabel" class="stat-label" text="Bombas" />
+                        <ui:Label name="statBombsValue" class="stat-value" text="0" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="statTime" class="stat-chip">
+                    <ui:VisualElement name="statTimeBadge" class="stat-icon-badge badge--blue">
+                        <ui:Label name="statTimeIcon" class="stat-icon" text="&#9201;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat-text-col">
+                        <ui:Label name="statTimeLabel" class="stat-label" text="Tiempo" />
+                        <ui:Label name="statTimeValue" class="stat-value" text="0s" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="statLives" class="stat-chip">
+                    <ui:VisualElement name="statLivesBadge" class="stat-icon-badge badge--green">
+                        <ui:Label name="statLivesIcon" class="stat-icon" text="&#10084;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat-text-col">
+                        <ui:Label name="statLivesLabel" class="stat-label" text="Vidas" />
+                        <ui:Label name="statLivesValue" class="stat-value stat-value--win" text="3" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Botones de acción -->
+            <ui:VisualElement name="btnRow" class="btn-row">
+                <ui:Button name="btnPlayAgain" class="win-btn win-btn--primary">
+                    <ui:Label name="btnPlayAgainIcon"  class="win-btn-icon"  text="&#9654;" />
+                    <ui:Label name="btnPlayAgainLabel" class="win-btn-label" text="Jugar de nuevo" />
+                </ui:Button>
+                <ui:Button name="btnMenu" class="win-btn win-btn--secondary">
+                    <ui:Label name="btnMenuIcon"  class="win-btn-icon win-btn-icon--sec"  text="&#8962;" />
+                    <ui:Label name="btnMenuLabel" class="win-btn-label win-btn-label--sec" text="Menú principal" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <!-- Footer mensaje -->
+            <ui:Label name="winFooter" class="win-footer" text="Usa WASD para moverte · Z para colocar bombas" />
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
